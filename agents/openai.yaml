@@ -1,4 +1,4 @@
 interface:
-  display_name: "Academic-word"
-  short_description: "学术Word文档编辑、原生编号交叉引用、MathType保留与排版核验"
-  default_prompt: "使用$academic-word处理这份学术Word文档，保留我的手动修改，输出新版本并核验编号、公式和排版。"
+  display_name: "学术写作与 Word 排版"
+  short_description: "中英文论文撰写与润色、文献综述、研究结果表述及 Word 排版核验"
+  default_prompt: "使用 $academic-word 润色这篇论文，保留我的论证思路，检查研究问题、证据与结论是否一致。"

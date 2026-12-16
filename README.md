@@ -4,7 +4,7 @@
 
 ## 中文
 
-面向中文学位论文、开题报告和学术稿件的Codex技能，配套可复用的DOCX处理脚本。适用于文字润色、参考文献自动编号、题注与交叉引用、MathType对象保留，以及通过Microsoft Word进行排版核验。
+用于中英文学术论文、学位论文和开题报告的 Codex 技能。支持撰写与翻译、文献综述、论证梳理、研究结果表述和 Word 排版核验。只需文字时可直接在对话中使用，处理 DOCX 时可配合仓库中的脚本。
 
 核心原则是：**以用户最新保存的文档为底稿，保留手动修改，不覆盖原稿，另存新版本。** 本项目不是独立的Word插件，也不承诺自动完成任意文档的全部排版。
 
@@ -12,7 +12,8 @@ GitHub仓库名为`academic-word-skill`，技能调用名仍为`$academic-word`�
 
 ### 主要功能
 
-- **学术文字处理**：润色和适度扩写，检查研究内容与技术路线等章节的一致性，不虚构实验、数据或参考文献。
+- **学术写作与润色**　围绕研究问题组织引言、方法、结果和讨论，保留作者的思路、限定条件与结论强度。
+- **文献综述与证据核对**　按研究问题或方法比较已有工作，核对原始出处，区分直接观察、估算和模型预测。
 - **参考文献与正文引用**：将符合条件的手打`[n]`转换为Word原生编号列表，以书签和`REF`域建立可更新的交叉引用。
 - **题注与图号引用**：处理符合条件的原生`SEQ`题注，正文引用仅包含标签和编号；移动引导句时保留引用域。
 - **公式与图件保护**：保留已有MathType可编辑OLE对象、图片和有关域，以字节内容及数量比较检查意外变化，保留公式基线与尺寸。
@@ -58,7 +59,7 @@ $academic-word
 只润色下面这段文字，暂不修改Word，不新增实验内容或性能指标。
 ```
 
-运行前请先保存需要作为底稿的文件。技能不会擅自保存或关闭用户正在使用的Word文档。
+如有未保存的修改，优先使用独立快照。无法可靠获取时会请你确认底稿。技能不会擅自保存或关闭正在使用的 Word 文档。
 
 ### 环境依赖
 
@@ -84,6 +85,7 @@ Poppler不是上述pip命令的一部分。渲染前需确保`pdfinfo`和`pdftop
 | --- | --- |
 | [SKILL.md](SKILL.md) | 技能入口、处理原则和交付要求 |
 | [agents/openai.yaml](agents/openai.yaml) | 技能显示名称及默认调用提示 |
+| [references/english-manuscripts.md](references/english-manuscripts.md) | 论文结构、引言与综述、证据表述及英文润色 |
 | [references/word-mechanics.md](references/word-mechanics.md) | Word编号、交叉引用、脚本命令和支持边界 |
 | [references/chinese-format-profile.md](references/chinese-format-profile.md) | 可按需采用的中文学术排版偏好 |
 | [references/flowcharts.md](references/flowcharts.md) | 流程图箭头、间距、算法一致性和Word内分页检查 |
@@ -158,14 +160,14 @@ pwsh -NoProfile -File scripts/test_word_fields.ps1
 - 不通过全局F9、批量解锁或将域转成普通文字来强行更新。Word COM脚本只处理选定范围内支持的域，不更新或解锁MathType、Zotero、EndNote管理的域。
 - 当前检查和更新主要面向正文；页眉、页脚、文本框及复杂表格可能需要专门处理。段内公式周围的空格、公式编号和局部字体也可能需要定点修改。
 - 图件和嵌入对象内容一致只能证明这些载荷未变，不能证明位置和排版正确。最终仍需检查受影响页面的内容遮挡、跨页边框、公式清晰度和引用显示。
-- 文献原方法与项目调整应分开描述。例如直接在dBm数值上计算STD是具体项目选择，不应冒充线性功率STD的等价复现，也不是技能的全局默认算法。
+- 说明研究方法与原始文献的差异，交代参数来源、适用条件及其对结论的影响。
 - 该仓库只存放技能和通用脚本。处理具体文档时，请将论文、测试数据、导出的页面及其他敏感材料留在自己的工作目录，不要误提交到仓库。
 
 ---
 
 ## English
 
-A Codex skill for Chinese-language theses, doctoral proposals, and academic manuscripts, with reusable DOCX utilities. It supports text polishing, native bibliography numbering, captions and cross-references, preservation of MathType objects, and layout verification through Microsoft Word.
+A Codex skill for drafting, translating, and editing academic papers, theses, and research proposals in Chinese and English. Use it directly in chat for writing assistance or with the included DOCX utilities for Word editing and layout checks.
 
 The core principle is to **work from the user's latest saved document, preserve manual edits, and save a new version without overwriting the original.** This is not a standalone Word add-in, nor does it promise fully automatic formatting for arbitrary documents.
 
@@ -173,7 +175,8 @@ The GitHub repository is named `academic-word-skill`. The skill is still invoked
 
 ### Features
 
-- **Academic writing:** Polish and moderately expand text, checking consistency across research content, methods, and technical plans without inventing experiments, data, or references.
+- **Academic writing and editing** — Organize the introduction, methods, results, and discussion around the research question. Preserve the author’s reasoning, qualifications, and level of certainty.
+- **Literature reviews and evidence** — Compare studies by question or method, check original sources, and distinguish observations from estimates and model predictions.
 - **Bibliographies and citations:** Convert supported manually typed `[n]` entries into native Word numbered lists, with bookmarks and `REF` fields for updateable citations.
 - **Captions and figure references:** Work with supported native `SEQ` captions. Body references contain only the label and number; fields are preserved when introductory sentences are moved.
 - **Equation and figure preservation:** Retain existing editable MathType OLE objects, images, and related fields. Compare payload bytes and counts to detect unintended changes while preserving equation baselines and dimensions.
@@ -221,7 +224,7 @@ Polish the following paragraph only. Do not modify the Word document
 or add experiments or performance claims.
 ```
 
-Save the intended source document before starting. The skill does not save or close documents in your active Word session without authorization.
+When edits are unsaved, the skill uses a separate snapshot when possible. If a reliable snapshot is unavailable, it asks you to confirm the source. The skill does not save or close documents in your active Word session without authorization.
 
 ### Requirements
 
@@ -247,6 +250,7 @@ Poppler is not included in this pip command. Before rendering, ensure that `pdfi
 | --- | --- |
 | [SKILL.md](SKILL.md) | Skill entry point, working principles, and delivery requirements |
 | [agents/openai.yaml](agents/openai.yaml) | Display name and default invocation prompt |
+| [references/english-manuscripts.md](references/english-manuscripts.md) | Manuscript structure, literature reviews, reporting evidence, and editing academic English |
 | [references/word-mechanics.md](references/word-mechanics.md) | Word numbering, cross-references, script commands, and supported cases |
 | [references/chinese-format-profile.md](references/chinese-format-profile.md) | Optional Chinese academic formatting preferences |
 | [references/flowcharts.md](references/flowcharts.md) | Flowchart arrows, spacing, algorithm consistency, and pagination in Word |
@@ -327,5 +331,5 @@ Passing these tests does not validate a particular manuscript's scientific conte
 - Do not force updates using global F9, bulk unlocking, or converting fields to plain text. The Word COM helper updates only supported selected fields and does not update or unlock fields managed by MathType, Zotero, or EndNote.
 - Current inspection and updates primarily target the document body. Headers, footers, text boxes, and complex tables may need dedicated handling. Inline-equation spacing, equation numbering, and local fonts may also need targeted edits.
 - Identical image and embedded-object payloads do not prove that placement or layout is correct. Inspect affected pages for clipping, table borders across pages, equation legibility, and reference display.
-- Distinguish published methods from project-specific adaptations. For example, calculating STD directly on dBm values is a project choice, not an equivalent reproduction of linear-power STD or a global algorithm default for this skill.
+- Explain how the method differs from the published approach, where the parameters come from, and how those choices affect the conclusions.
 - Keep only the skill and reusable utilities in this repository. Do not commit manuscripts, experimental data, rendered pages, or other sensitive materials from your working directories.
