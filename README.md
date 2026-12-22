@@ -51,15 +51,17 @@ Academic Word 是一款用于中英文学术写作和 Word 排版的 Codex 技�
 
 1. **确定研究问题。** 从研究笔记和最新稿中找出研究对象、要解决的问题和比较基准。参考范文的写法，用原始论文核对已有成果，用自己的数据说明本文发现。
 2. **安排引言和综述。** 说明已有方法解决了什么、哪些限制仍然存在，再引出本文的做法、具体改进和验证方式。
-3. **写清方法。** 交代实验条件、对照、指标定义和数据处理步骤。沿用文献方法时，说明本研究做了哪些调整。
+3. **写清方法。** 交代实验条件、对照、指标定义和数据处理步骤。沿用文献方法时，说明本研究做了哪些调整、关键参数来自哪里，以及这些选择如何影响结论。
 4. **用图表组织结果与讨论。** 每段围绕一个问题展开，先交代比较条件，再报告观察到的差异，最后讨论可能的原因和局限。区分实测、仿真和估算。
 5. **收束结论，回看标题和摘要。** 用最有力的结果回答开头的问题，注明适用范围。逐项核对摘要中的数字、单位和测试条件，缺少依据的内容列为待补充项。
 
 **举例**　校准能否降低整个频段的相位误差？如果只提供了 30 GHz 下校准前后的对比图，结果段就只能报告该频点的变化。即使图中误差明显下降，摘要也只能写“在 30 GHz 下，校准后相位误差减小”。要讨论整个频段，还需要其他频点在相同测试条件下的对照数据。
 
+详见[论文结构与英文学术表达](references/english-manuscripts.md)。
+
 ### 交付与使用范围
 
-- 只要文字时，直接在对话中返回。修改 Word 时，默认以最新保存的底稿为准，保留手动修改，另存新版本。
+- 只要文字时，直接在对话中返回。修改 Word 时，默认以最新保存的底稿为准，保留手动修改，另存新版本。若 Word 中还有未保存的修改，优先用独立副本保留这些内容。无法可靠保留时会请你确认底稿，不会擅自保存或关闭正在编辑的文档。
 - 不编造实验数据、设备参数或参考文献。无法核实且会影响结论的内容会单独说明。
 - 保留已有的可编辑 MathType 公式。其他公式能否转换取决于本机的 MathType 环境。通过 Word 核验最终版面需要 Windows 和桌面版 Microsoft Word，无法核验的部分会在交付时说明。
 
@@ -114,14 +116,16 @@ Once installed, type `$academic-word`, attach your materials or give their file 
 
 1. **Define the question.** Identify the subject, the problem, and the baseline. Use sample papers for style, original studies for prior findings, and the author's own data for the new contribution.
 2. **Build the introduction and review.** Explain what previous approaches achieved, which limitations remain, and how the study addresses and tests a specific improvement.
-3. **Describe the methods.** State the conditions, controls, metrics, and analysis steps. Identify any changes to published methods.
+3. **Describe the methods.** State the conditions, controls, metrics, and analysis steps. Explain how the study adapts published methods, where the parameters come from, and how these choices affect the conclusions.
 4. **Organize the results around the figures.** Give the comparison conditions, report the observations, then discuss possible explanations and limitations. Distinguish measurements from simulations and estimates.
 5. **Write the conclusion and revisit the title and abstract.** Answer the opening question within the limits of the evidence. Check each key value, unit, and test condition against the body of the paper and flag missing information.
 
 **Example** Does calibration reduce phase error across the entire frequency band? If the only comparison shows a reduction at 30 GHz, the abstract can say “Calibration reduced phase error at 30 GHz.” A claim about the full band requires comparable measurements at additional frequencies across that band.
 
+See the [manuscript writing guide (in Chinese)](references/english-manuscripts.md).
+
 ### Deliverables and limits
 
-- Text-only requests receive a reply in chat. Word edits use the latest saved draft by default, preserve manual changes, and produce a new version.
+- Text-only requests receive a reply in chat. Word edits use the latest saved draft by default, preserve manual changes, and produce a new version. If you have unsaved changes, the skill works from a separate snapshot when possible. Otherwise, it asks you to confirm the draft. It leaves your active Word document open and does not save it without permission.
 - The skill flags gaps that affect the conclusions and leaves unsupported data, equipment specifications, and citations out of the draft.
 - Existing editable MathType equations are preserved. Conversion depends on the local MathType setup. Final layout checks in Word require Windows and desktop Microsoft Word. Any checks that could not be completed are noted on delivery.
