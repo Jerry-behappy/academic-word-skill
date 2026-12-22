@@ -14,6 +14,7 @@ Academic Word 是一款用于中英文学术写作和 Word 排版的 Codex 技�
 | 一组相关论文 | 按研究问题或方法组织综述，比较各方案的适用条件，回到原始论文核对关键数据和出处 |
 | 已写好的中英文段落 | 翻译或润色，统一术语，保留数值、限定条件和原有论证顺序 |
 | 新一轮实验结果 | 改写结果与讨论，核对图表、正文、摘要和结论中的数据及表述是否一致 |
+| 研究流程、系统草图或实验数据 | 本机有可用的 Visio 时，优先绘制可编辑的 Visio 矢量图，方便后续单独修改文字、连线和曲线 |
 | Word 底稿和学校或期刊模板 | 按模板排版，整理题注、参考文献编号和交叉引用，检查公式、图表清晰度及分页 |
 
 ### 怎么用
@@ -35,6 +36,10 @@ Academic Word 是一款用于中英文学术写作和 Word 排版的 Codex 技�
 **只润色一段**
 
 > $academic-word 请把下面这段中文改写成英文论文摘要，保留所有数值和测试条件。只在对话中返回英文，不改 Word。
+
+**绘制可编辑的论文插图**
+
+> $academic-word 请根据实验步骤画一张流程图，插入第二章，并交付 Visio 源文件。框内文字要能修改，移动节点时箭头要跟着移动。
 
 **修改已有 Word 稿件**
 
@@ -72,6 +77,7 @@ Academic Word is a Codex skill for writing and editing academic papers, theses, 
 | A collection of papers | Organize a review by question or method, compare methods under the same conditions, and check key figures against the original studies |
 | A draft in English or Chinese | Translate or polish selected passages while preserving terminology, values, qualifications, and the order of the argument |
 | Updated results | Revise the discussion and check that figures, text, abstract, and conclusions agree |
+| Experimental steps, system sketches, or data | Create editable vector figures, preferably in Microsoft Visio when available, with individually editable labels, connectors, and curves |
 | A Word draft and a journal or university template | Apply the template, organize captions and references, and check cross-references, equations, figure clarity, and page breaks |
 
 ### How to use it
@@ -93,6 +99,10 @@ Once installed, type `$academic-word`, attach your materials or give their file 
 **Translate a passage**
 
 > $academic-word Turn the following Chinese paragraph into an English abstract. Keep all values and test conditions. Return only the English text in chat and leave the Word file untouched.
+
+**Create an editable figure**
+
+> $academic-word Draw a flowchart from the experimental procedure, insert it in Chapter 2, and include the Visio source file. Keep labels editable and connectors attached when I move a shape.
 
 **Revise a Word document**
 
