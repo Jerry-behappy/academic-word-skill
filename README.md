@@ -55,8 +55,6 @@ Academic Word 是一款用于中英文学术写作和 Word 排版的 Codex 技�
 4. **用图表组织结果与讨论。** 每段围绕一个问题展开，先交代比较条件，再报告观察到的差异，最后讨论可能的原因和局限。区分实测、仿真和估算。
 5. **收束结论，回看标题和摘要。** 用最有力的结果回答开头的问题，注明适用范围。逐项核对摘要中的数字、单位和测试条件，缺少依据的内容列为待补充项。
 
-**举例**　校准能否降低整个频段的相位误差？如果只提供了 30 GHz 下校准前后的对比图，结果段就只能报告该频点的变化。即使图中误差明显下降，摘要也只能写“在 30 GHz 下，校准后相位误差减小”。要讨论整个频段，还需要其他频点在相同测试条件下的对照数据。
-
 详见[论文结构与英文学术表达](references/english-manuscripts.md)。
 
 ### 交付与使用范围
@@ -119,8 +117,6 @@ Once installed, type `$academic-word`, attach your materials or give their file 
 3. **Describe the methods.** State the conditions, controls, metrics, and analysis steps. Explain how the study adapts published methods, where the parameters come from, and how these choices affect the conclusions.
 4. **Organize the results around the figures.** Give the comparison conditions, report the observations, then discuss possible explanations and limitations. Distinguish measurements from simulations and estimates.
 5. **Write the conclusion and revisit the title and abstract.** Answer the opening question within the limits of the evidence. Check each key value, unit, and test condition against the body of the paper and flag missing information.
-
-**Example** Does calibration reduce phase error across the entire frequency band? If the only comparison shows a reduction at 30 GHz, the abstract can say “Calibration reduced phase error at 30 GHz.” A claim about the full band requires comparable measurements at additional frequencies across that band.
 
 See the [manuscript writing guide (in Chinese)](references/english-manuscripts.md).
 
